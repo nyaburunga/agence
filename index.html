@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agence Nyaburunga — Communication pour le développement | Bujumbura</title>
+<meta name="description" content="Agence Nyaburunga, agence de communication à Bujumbura : stratégie, design, rapports, documentation de projets, photo et vidéo pour les organisations de développement.">
+<meta name="theme-color" content="#0c0c0d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 130'%3E%3Cpath d='M10 118V12h26l28 58V12h26v106H64L36 60v58z' fill='%230c0c0d'/%3E%3Cpath d='M104 12a53 53 0 0 1 0 106z' fill='%23d4101a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#d4101a; --red-dark:#a90b14; --ink:#0c0c0d; --ink-2:#1a1a1c; --paper:#fff;
+  --soft:#f5f4f2; --muted:#5c5c63; --line:#e6e4e0;
+  --radius:18px; --shadow:0 18px 50px -20px rgba(12,12,13,.25);
+  --font-h:'Sora','Helvetica Neue',Arial,sans-serif; --font-b:'Inter',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--font-b);color:var(--ink);background:var(--paper);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+ul,ol{list-style:none}
+.container{width:min(1180px,92%);margin-inline:auto}
+.narrow{width:min(820px,92%)}
+h1,h2,h3{font-family:var(--font-h);line-height:1.15;letter-spacing:-.02em}
+h1{font-size:clamp(2.3rem,5.2vw,4.2rem);font-weight:800}
+h2{font-size:clamp(1.8rem,3.4vw,2.8rem);font-weight:700}
+h3{font-size:1.2rem;font-weight:700}
+.hl{-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(transparent 62%,rgba(212,16,26,.9) 62% 92%,transparent 92%);padding:0 .08em;color:inherit}
+.dark .hl,.contact .hl{background:linear-gradient(transparent 62%,var(--red) 62% 92%,transparent 92%)}
+
+/* progress + header */
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--red);width:0;z-index:200}
+.site-header{position:fixed;inset:0 0 auto 0;z-index:100;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:.3s}
+.site-header.scrolled{border-color:var(--line);box-shadow:0 8px 30px -18px rgba(0,0,0,.3)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand img{height:50px;width:auto}
+.menu{display:flex;align-items:center;gap:30px;font-weight:500;font-size:.95rem}
+.menu a:not(.btn){position:relative;padding:6px 0}
+.menu a:not(.btn)::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--red);transition:width .3s}
+.menu a:not(.btn):hover::after{width:100%}
+.burger{display:none;background:none;border:0;cursor:pointer;width:42px;height:42px;position:relative}
+.burger span{position:absolute;left:9px;right:9px;height:2px;background:var(--ink);transition:.3s}
+.burger span:nth-child(1){top:14px}.burger span:nth-child(2){top:20px}.burger span:nth-child(3){top:26px}
+.burger.open span:nth-child(1){top:20px;transform:rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){top:20px;transform:rotate(-45deg)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:999px;font-weight:600;font-size:1rem;border:2px solid transparent;cursor:pointer;transition:transform .25s,background .25s,box-shadow .25s,color .25s;font-family:var(--font-b)}
+.btn-sm{padding:10px 20px;font-size:.92rem}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 12px 30px -12px rgba(212,16,26,.7)}
+.btn-red:hover{background:var(--red-dark);transform:translateY(-3px)}
+.btn-ghost{border-color:var(--ink);color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:#fff;transform:translateY(-3px)}
+
+/* hero */
+.hero{position:relative;padding:150px 0 90px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:
+  radial-gradient(600px 400px at 85% 20%,rgba(212,16,26,.12),transparent 70%),
+  radial-gradient(500px 400px at 0% 100%,rgba(12,12,13,.07),transparent 70%),
+  linear-gradient(#fff,#faf9f7);z-index:-1}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
+.eyebrow i{width:30px;height:3px;background:var(--red);display:block}
+.lead{font-size:1.15rem;color:var(--muted);margin:24px 0 34px;max-width:580px}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px}
+.hero-stats{display:flex;gap:40px;margin-top:50px;padding-top:30px;border-top:1px solid var(--line);flex-wrap:wrap}
+.hero-stats strong{display:block;font-family:var(--font-h);font-size:2.4rem;line-height:1;color:var(--ink)}
+.hero-stats span{font-size:.88rem;color:var(--muted);display:block;max-width:150px;margin-top:6px;line-height:1.35}
+
+.hero-visual{position:relative;aspect-ratio:1/1;max-width:520px;margin-inline:auto;width:100%}
+.orb{position:absolute;inset:8%;border-radius:50%;background:conic-gradient(from 0deg,var(--red),#7a0508,var(--ink),var(--red));animation:spin 18s linear infinite;filter:saturate(1.1)}
+.orb::after{content:"";position:absolute;inset:3px;border-radius:50%;background:#fff}
+.mark-big{position:absolute;inset:0;margin:auto;width:62%;animation:pop 1s .3s both cubic-bezier(.2,1.4,.4,1)}
+.float-card{position:absolute;background:#fff;border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px;font-size:.88rem}
+.float-card b{font-family:var(--font-h);font-size:.92rem}
+.float-card small{color:var(--muted);font-size:.78rem}
+.fc-report{top:2%;right:-2%;width:170px;animation:float 6s ease-in-out infinite}
+.bars{display:flex;align-items:flex-end;gap:6px;height:50px}
+.bars i{flex:1;background:var(--ink);border-radius:4px 4px 0 0;height:var(--h);transform-origin:bottom;animation:grow 1.2s .8s both}
+.bars i:last-child{background:var(--red)}
+.fc-photo{bottom:10%;left:-4%;flex-direction:row;align-items:center;color:var(--red);animation:float 7s 1s ease-in-out infinite}
+.fc-photo b{color:var(--ink)}
+.fc-video{bottom:-2%;right:2%;flex-direction:row;align-items:center;gap:12px;background:var(--ink);color:#fff;border-color:var(--ink);animation:float 8s .5s ease-in-out infinite}
+.fc-video small{color:#bbb;display:block}
+.play{width:38px;height:38px;border-radius:50%;background:var(--red);display:grid;place-items:center;color:#fff}
+
+/* trust marquee */
+.trust{background:var(--ink);color:#fff;padding:28px 0;overflow:hidden}
+.trust-title{text-align:center;font-size:.8rem;letter-spacing:.25em;text-transform:uppercase;color:#a9a9b0;margin-bottom:16px}
+.marquee{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.track{display:flex;gap:70px;width:max-content;animation:scroll 32s linear infinite}
+.track span{font-family:var(--font-h);font-weight:800;font-size:1.7rem;letter-spacing:.04em;opacity:.9;white-space:nowrap}
+.track span:nth-child(odd){color:#fff}.track span:nth-child(even){color:#8d8d94}
+.marquee:hover .track{animation-play-state:paused}
+
+/* sections */
+.section{padding:110px 0}
+.section.soft{background:var(--soft)}
+.section.dark{background:var(--ink);color:#fff}
+.section-head{max-width:720px;margin-bottom:56px}
+.section-head p{color:var(--muted);margin-top:16px;font-size:1.08rem}
+.dark .section-head p{color:#b4b4bb}
+.kicker{display:inline-block;font-weight:700;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+.kicker.light{color:#ff5d65}
+
+.grid{display:grid;gap:24px}
+.services{grid-template-columns:repeat(3,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px;transition:transform .35s,box-shadow .35s,border-color .35s;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:0;height:4px;width:0;background:var(--red);transition:width .4s}
+.card:hover{transform:translateY(-8px);box-shadow:var(--shadow);border-color:transparent}
+.card:hover::before{width:100%}
+.ico{width:54px;height:54px;border-radius:14px;background:var(--ink);display:grid;place-items:center;margin-bottom:22px;transition:background .3s,transform .3s}
+.ico svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card:hover .ico{background:var(--red);transform:rotate(-6deg) scale(1.05)}
+.card h3{margin-bottom:10px}
+.card p{color:var(--muted);font-size:.97rem}
+
+/* tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.tab{background:transparent;color:#d6d6db;border:1px solid #3a3a3f;padding:12px 22px;border-radius:999px;font:600 .95rem var(--font-b);cursor:pointer;transition:.25s}
+.tab:hover{border-color:#fff;color:#fff}
+.tab.active{background:var(--red);border-color:var(--red);color:#fff}
+.tab-panels{background:var(--ink-2);border:1px solid #2b2b2f;border-radius:24px;padding:48px}
+.panel{display:none;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.panel.active{display:grid;animation:fade .5s}
+.panel h3{font-size:1.6rem;margin-bottom:14px}
+.panel p{color:#b4b4bb}
+.checks li{position:relative;padding:14px 0 14px 38px;border-bottom:1px solid #2f2f34;color:#e8e8ec}
+.checks li:last-child{border:0}
+.checks li::before{content:"";position:absolute;left:0;top:17px;width:22px;height:22px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:s;position:relative}
+.steps li{padding:30px 26px;border-top:3px solid var(--ink);background:var(--soft);border-radius:0 0 var(--radius) var(--radius);transition:.3s}
+.steps li:hover{border-color:var(--red);transform:translateY(-6px)}
+.num{font-family:var(--font-h);font-weight:800;font-size:2.6rem;color:var(--red);display:block;margin-bottom:10px;line-height:1}
+.steps h3{margin-bottom:8px}
+.steps p{color:var(--muted);font-size:.96rem}
+
+/* clients */
+.clients{grid-template-columns:repeat(3,1fr)}
+.client{background:#fff;border-radius:var(--radius);padding:32px;border:1px solid var(--line);display:flex;flex-direction:column;transition:.35s}
+.client:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
+.badge{width:60px;height:60px;border-radius:16px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--font-h);font-weight:800;font-size:1.2rem;margin-bottom:18px;position:relative}
+.badge::after{content:"";position:absolute;right:-5px;bottom:-5px;width:18px;height:18px;border-radius:50%;background:var(--red);border:3px solid #fff}
+.client .sub{font-size:.82rem;color:var(--red);font-weight:600;margin:2px 0 12px}
+.client p:not(.sub){color:var(--muted);font-size:.96rem;flex:1}
+.tag{margin-top:18px;align-self:flex-start;font-size:.78rem;font-weight:600;padding:6px 14px;border-radius:999px;background:var(--soft);color:var(--ink)}
+.cta-card{background:var(--red);color:#fff;border:0;justify-content:center}
+.cta-card p{color:#ffe3e4!important;margin:10px 0 22px;flex:0}
+.cta-card .btn-red{background:#fff;color:var(--red);box-shadow:none;align-self:flex-start}
+
+/* post band */
+.post-band{background:var(--red);color:#fff;padding:90px 0;position:relative;overflow:hidden}
+.post-band::before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:rgba(0,0,0,.18)}
+.post-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:50px;align-items:center;position:relative}
+.post-band h2{font-size:clamp(2rem,4vw,3.2rem);margin:6px 0 18px}
+.post-band p{max-width:560px;color:#ffe9ea}
+.post-tag{background:var(--ink);color:#fff;padding:2px 16px;border-radius:10px;font-size:.55em;vertical-align:middle;letter-spacing:.1em}
+.post-band .kicker{color:#fff;opacity:.85}
+.np{display:flex;justify-content:center;align-items:center;font-family:var(--font-h);font-weight:800;font-size:9rem;line-height:1;animation:float 6s ease-in-out infinite}
+.np span{color:var(--ink)}.np .p{color:#fff;margin-left:-.12em}
+
+/* faq */
+.faq details{border-bottom:1px solid var(--line);padding:22px 0}
+.faq summary{cursor:pointer;font-family:var(--font-h);font-weight:600;font-size:1.1rem;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.8rem;color:var(--red);transition:transform .3s;line-height:1}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{color:var(--muted);margin-top:14px;max-width:680px}
+
+/* contact */
+.contact{background:var(--ink);color:#fff}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.contact .lead{color:#b4b4bb}
+.contact-list{display:grid;gap:18px;margin-top:10px}
+.contact-list li{display:flex;flex-direction:column;border-left:3px solid var(--red);padding-left:16px}
+.contact-list b{font-size:.78rem;text-transform:uppercase;letter-spacing:.15em;color:#8d8d94;font-weight:600}
+.contact-list a:hover{color:#ff5d65}
+.form{background:#fff;color:var(--ink);padding:36px;border-radius:24px;display:grid;gap:18px}
+.form label{display:grid;gap:7px;font-weight:600;font-size:.9rem}
+.form input,.form select,.form textarea{font:400 1rem var(--font-b);padding:13px 15px;border:1.5px solid var(--line);border-radius:12px;background:#fafafa;transition:.2s;width:100%}
+.form input:focus,.form select:focus,.form textarea:focus{outline:0;border-color:var(--red);background:#fff;box-shadow:0 0 0 4px rgba(212,16,26,.12)}
+.form .btn{justify-content:center}
+.form-note{font-size:.9rem;min-height:1.2em;color:var(--red);font-weight:600}
+.form input.err,.form textarea.err{border-color:var(--red)}
+
+.footer{background:#000;color:#9a9aa1;padding:28px 0;font-size:.9rem}
+.foot{display:flex;align-items:center;gap:20px;justify-content:space-between;flex-wrap:wrap}
+.to-top:hover{color:#fff}
+.wa{position:fixed;right:22px;bottom:22px;width:56px;height:56px;border-radius:50%;background:#1faa59;color:#fff;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.5);z-index:90;transition:transform .25s}
+.wa:hover{transform:scale(1.1) rotate(-6deg)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes scroll{to{transform:translateX(-25%)}}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* responsive */
+@media (max-width:1020px){
+  .hero-grid,.contact-grid,.post-grid{grid-template-columns:1fr}
+  .hero{padding-top:120px}
+  .hero-visual{max-width:420px}
+  .services,.clients{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .panel{grid-template-columns:1fr;gap:20px}
+  .post-visual{display:none}
+}
+@media (max-width:760px){
+  .burger{display:block}
+  .menu{position:fixed;inset:76px 0 auto 0;background:#fff;flex-direction:column;align-items:stretch;padding:20px 6%;gap:6px;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:transform .4s;box-shadow:0 20px 30px -20px rgba(0,0,0,.3)}
+  .menu.open{transform:none}
+  .menu a:not(.btn){padding:14px 0;border-bottom:1px solid var(--line)}
+  .menu .btn{justify-content:center;margin-top:10px}
+  .brand img{height:42px}
+  .services,.clients,.steps{grid-template-columns:1fr}
+  .section{padding:80px 0}
+  .tab-panels{padding:28px 22px}
+  .hero-stats{gap:26px}
+  .fc-report{right:0}.fc-photo{left:0}
+  .form{padding:26px 20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+
+/* ===== v2 additions ===== */
+.lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;font-weight:700;font-size:.8rem}
+.lang button{background:none;border:0;padding:7px 12px;cursor:pointer;font:700 .8rem var(--font-b);color:var(--ink)}
+.lang button.on{background:var(--ink);color:#fff}
+.brand svg{height:50px;width:auto;display:block}
+.ph{position:relative;overflow:hidden;background:linear-gradient(135deg,#1a1a1c,#3a0a0d 60%,var(--red));display:block}
+.ph::after{content:"Image à remplacer";position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.75);font:600 .8rem var(--font-b);letter-spacing:.12em;text-transform:uppercase;z-index:0}
+html[lang=en] .ph::after{content:"Replace with your image"}
+.ph img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s}
+.ph:hover img{transform:scale(1.05)}
+.hero-photo{position:absolute;inset:4% 6% 12% 0;border-radius:28px;box-shadow:var(--shadow)}
+.hero-photo.ph{border-radius:28px}
+.mark-badge{position:absolute;top:0;left:-3%;width:96px;height:96px;background:#fff;border-radius:24px;display:grid;place-items:center;box-shadow:var(--shadow);animation:float 7s ease-in-out infinite;z-index:2}
+.mark-badge svg{width:64px}
+.fc-report,.fc-photo,.fc-video{z-index:2}
+.hero-visual{aspect-ratio:1/1.02}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.about-img{aspect-ratio:5/4;border-radius:28px;box-shadow:var(--shadow)}
+.about-img-wrap{position:relative}
+.about-img-wrap::before{content:"";position:absolute;left:-16px;bottom:-16px;width:60%;height:60%;border:3px solid var(--red);border-radius:28px;z-index:-1}
+.about-text p{color:var(--muted);margin:16px 0 24px}
+.pillars{display:grid;gap:14px}
+.pillars li{display:flex;gap:14px;align-items:flex-start;font-weight:500}
+.pillars li::before{content:"";flex:none;margin-top:6px;width:12px;height:12px;background:var(--red);border-radius:3px;transform:rotate(45deg)}
+
+/* works */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.chip{background:#fff;border:1.5px solid var(--line);padding:10px 20px;border-radius:999px;font:600 .9rem var(--font-b);cursor:pointer;transition:.25s}
+.chip:hover{border-color:var(--ink)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.works{grid-template-columns:repeat(3,1fr)}
+.work{background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);transition:.35s}
+.work:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
+.work .ph{aspect-ratio:16/10}
+.work .body{padding:24px}
+.work .meta{display:flex;justify-content:space-between;gap:10px;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+.work .meta em{font-style:normal;color:var(--muted)}
+.work h3{font-size:1.1rem;margin-bottom:8px}
+.work p{color:var(--muted);font-size:.93rem}
+.work.hide{display:none}
+.work.show{animation:fade .5s}
+
+/* testimonials */
+.testis{grid-template-columns:repeat(3,1fr)}
+.testi{background:var(--ink);color:#fff;border-radius:var(--radius);padding:34px;position:relative;display:flex;flex-direction:column;gap:22px;transition:.35s}
+.testi:hover{transform:translateY(-8px)}
+.testi::before{content:"“";position:absolute;top:6px;right:24px;font:800 6rem/1 var(--font-h);color:var(--red)}
+.testi blockquote{color:#dcdce1;font-size:1rem;flex:1;position:relative;z-index:1;font-style:italic}
+.who{display:flex;align-items:center;gap:14px}
+.who .ph{width:54px;height:54px;border-radius:50%;flex:none}
+.who .ph::after{content:""}
+.who b{display:block;font-family:var(--font-h);font-size:.95rem}
+.who span{font-size:.82rem;color:#9a9aa1}
+
+.banner{position:relative;min-height:340px;display:flex;align-items:center;color:#fff}
+.banner .ph{position:absolute;inset:0}
+.banner .ph::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,12,13,.9),rgba(12,12,13,.35));z-index:2}
+.banner .container{position:relative;z-index:3;padding:70px 0}
+.banner h2{max-width:640px;margin-bottom:24px}
+
+.post-band .ph{aspect-ratio:4/3;border-radius:24px;box-shadow:0 20px 50px -20px rgba(0,0,0,.5)}
+.wa{background:#25D366}
+
+@media (max-width:1020px){.about-grid{grid-template-columns:1fr;gap:40px}.works,.testis{grid-template-columns:repeat(2,1fr)}.post-visual{display:block!important;max-width:420px}}
+@media (max-width:760px){.works,.testis{grid-template-columns:1fr}.brand svg{height:42px}.hero-photo{inset:4% 4% 14% 0}.mark-badge{width:72px;height:72px}.mark-badge svg{width:46px}.lang{margin-top:8px;align-self:flex-start}}
+
+/* logos clients */
+.track .lg{display:inline-flex;align-items:center;justify-content:center;height:56px;min-width:120px}
+.track .lg img{max-height:48px;max-width:170px;width:auto;object-fit:contain;filter:brightness(0) invert(1);opacity:.8;transition:.3s}
+.track .lg:hover img{filter:none;opacity:1;background:#fff;border-radius:8px;padding:6px 10px}
+.track .lg img+b{display:none}
+.track .lg b{font-family:var(--font-h);font-weight:800;font-size:1.7rem;letter-spacing:.04em;color:#fff;opacity:.9;white-space:nowrap}
+.badge{width:auto;min-width:60px;padding:0 14px}
+.badge:has(img){background:#fff;border:1px solid var(--line);height:72px;min-width:110px;max-width:200px}
+.badge img{max-height:52px;max-width:170px;object-fit:contain}
+.badge img+span{display:none}
+.badge:has(img)::after{display:none}
+
+/* mur de logos */
+.logo-wall{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.logo-tile{background:#fff;border:1px solid var(--line);border-radius:var(--radius);height:150px;display:flex;align-items:center;justify-content:center;padding:24px;transition:.35s}
+.logo-tile:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:transparent}
+.logo-tile img{max-width:100%;max-height:84px;object-fit:contain;filter:grayscale(1);opacity:.85;transition:.35s}
+.logo-tile:hover img{filter:none;opacity:1}
+.logo-tile img+b{display:none}
+.logo-tile b{font-family:var(--font-h);font-weight:800;font-size:1.3rem;letter-spacing:.04em;color:var(--ink)}
+@media (max-width:1020px){.logo-wall{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:520px){.logo-wall{grid-template-columns:repeat(2,1fr)}.logo-tile{height:120px}}
+
+</style>
+</head>
+<body>
+<!--
+  ============ COMMENT REMPLACER LES IMAGES / HOW TO REPLACE IMAGES ============
+  Chaque image est une balise <img src="https://images.unsplash.com/...">.
+  Pour mettre vos vraies photos : remplacez le lien dans src="..." par le nom de votre fichier
+  (ex. src="photos/equipe.jpg") ou par un lien. Si une image ne se charge pas, une zone
+  "Image à remplacer" s'affiche automatiquement.
+  Chercher dans ce fichier : "REMPLACER" pour retrouver toutes les images.
+  Témoignages : cherchez "TEMOIGNAGE". Textes FR/EN : voir la section TRADUCTIONS dans le script.
+-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 160 130"><path d="M10 118V12h26l28 58V12h26v106H64L36 60v58z" fill="currentColor"/><path d="M104 12a53 53 0 0 1 0 106z" fill="#d4101a"/></symbol>
+</svg>
+<div class="progress" id="progress"></div>
+
+<header class="site-header" id="header">
+  <div class="container nav">
+    <a href="#accueil" class="brand" aria-label="Agence Nyaburunga">
+      <svg viewBox="0 0 540 130" role="img" aria-label="Agence Nyaburunga">
+        <use href="#mark" x="0" y="0" width="160" height="130" style="color:#0c0c0d"/>
+        <text x="178" y="72" font-family="Sora,'Helvetica Neue',Arial,sans-serif" font-weight="800" font-size="46" fill="#0c0c0d" textLength="350" lengthAdjust="spacingAndGlyphs">NYABURUNGA</text>
+        <rect x="178" y="92" width="34" height="5" fill="#d4101a"/>
+        <text x="224" y="101" font-family="Sora,'Helvetica Neue',Arial,sans-serif" font-weight="600" font-size="14" fill="#0c0c0d" textLength="304" lengthAdjust="spacing">AGENCE DE COMMUNICATION</text>
+      </svg>
+    </a>
+    <nav class="menu" id="menu" aria-label="Navigation principale">
+      <a href="#apropos" data-i="n_about">À propos</a>
+      <a href="#services" data-i="n_services">Services</a>
+      <a href="#realisations" data-i="n_works" hidden>Réalisations</a>
+      <a href="#clients" data-i="n_clients">Références</a>
+      <a href="#faq" data-i="n_faq">FAQ</a>
+      <div class="lang" role="group" aria-label="Langue / Language"><button type="button" data-lang="fr" class="on">FR</button><button type="button" data-lang="en">EN</button></div>
+      <a href="#contact" class="btn btn-red btn-sm" data-i="n_quote">Demander un devis</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="accueil">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <span class="eyebrow reveal"><i></i> <span data-i="eyebrow">Agence de communication · Bujumbura, Burundi</span></span>
+      <h1 class="reveal" data-i="h1">Donnons à <span class="hl">vos projets</span> la visibilité qu’ils méritent.</h1>
+      <p class="lead reveal" data-i="lead">Nous accompagnons les organisations de développement : stratégie, design, rapports, documentation de projets, photo et vidéo. Des contenus clairs, crédibles et prêts à être partagés avec vos partenaires.</p>
+      <div class="cta-row reveal">
+        <a href="#contact" class="btn btn-red"><span data-i="cta1">Demander un devis</span> <span aria-hidden="true">→</span></a>
+        <a href="#services" class="btn btn-ghost" data-i="cta2">Découvrir nos services</a>
+      </div>
+      <ul class="hero-stats reveal">
+        <li><strong data-count="6" data-suffix="+">0</strong><span data-i="st1">années d’expérience en communication</span></li>
+        <li><strong data-count="5">0</strong><span data-i="st2">organisations partenaires</span></li>
+        <li><strong data-count="9">0</strong><span data-i="st3">expertises sous un même toit</span></li>
+      </ul>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <!-- REMPLACER : photo principale de l'accueil -->
+      <div class="ph hero-photo"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=70" alt="" onerror="this.remove()"></div>
+      <div class="mark-badge"><svg viewBox="0 0 160 130"><use href="#mark" width="160" height="130" style="color:#0c0c0d"/></svg></div>
+      <div class="float-card fc-report">
+        <small data-i="fc1">Rapport annuel</small>
+        <div class="bars"><i style="--h:40%"></i><i style="--h:65%"></i><i style="--h:50%"></i><i style="--h:85%"></i><i style="--h:100%"></i></div>
+        <b data-i="fc2">Impact documenté</b>
+      </div>
+      <div class="float-card fc-photo">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        <b data-i="fc3">Couverture photo</b>
+      </div>
+      <div class="float-card fc-video">
+        <span class="play"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+        <div><b data-i="fc4">Documentaire</b><small data-i="fc5">Témoignages terrain</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS MARQUEE : REMPLACER les logos (voir fichiers logos : changer src="..." dans build, ou chercher LOGO) -->
+<section class="trust" aria-label="Ils nous font confiance">
+  <div class="container"><p class="trust-title" data-i="trust">Ils nous font confiance</p></div>
+  <div class="marquee">
+    <div class="track">
+      <span class="lg"><img src="LOGO-uhacom.png" alt="UHACOM" onerror="this.remove()"><b>UHACOM</b></span>
+      <span class="lg"><img src="LOGO-femuscabu.png" alt="FEMUSCABU" onerror="this.remove()"><b>FEMUSCABU</b></span>
+      <span class="lg"><img src="LOGO-adisco.png" alt="ADISCO" onerror="this.remove()"><b>ADISCO</b></span>
+      <span class="lg"><img src="LOGO-mde.png" alt="MDE" onerror="this.remove()"><b>MDE</b></span>
+      <span class="lg"><img src="LOGO-uph.png" alt="UPH" onerror="this.remove()"><b>UPH</b></span>
+      <span class="lg"><img src="LOGO-uhacom.png" alt="UHACOM" onerror="this.remove()"><b>UHACOM</b></span>
+      <span class="lg"><img src="LOGO-femuscabu.png" alt="FEMUSCABU" onerror="this.remove()"><b>FEMUSCABU</b></span>
+      <span class="lg"><img src="LOGO-adisco.png" alt="ADISCO" onerror="this.remove()"><b>ADISCO</b></span>
+      <span class="lg"><img src="LOGO-mde.png" alt="MDE" onerror="this.remove()"><b>MDE</b></span>
+      <span class="lg"><img src="LOGO-uph.png" alt="UPH" onerror="this.remove()"><b>UPH</b></span>
+      <span class="lg"><img src="LOGO-uhacom.png" alt="UHACOM" onerror="this.remove()"><b>UHACOM</b></span>
+      <span class="lg"><img src="LOGO-femuscabu.png" alt="FEMUSCABU" onerror="this.remove()"><b>FEMUSCABU</b></span>
+      <span class="lg"><img src="LOGO-adisco.png" alt="ADISCO" onerror="this.remove()"><b>ADISCO</b></span>
+      <span class="lg"><img src="LOGO-mde.png" alt="MDE" onerror="this.remove()"><b>MDE</b></span>
+      <span class="lg"><img src="LOGO-uph.png" alt="UPH" onerror="this.remove()"><b>UPH</b></span>
+      <span class="lg"><img src="LOGO-uhacom.png" alt="UHACOM" onerror="this.remove()"><b>UHACOM</b></span>
+      <span class="lg"><img src="LOGO-femuscabu.png" alt="FEMUSCABU" onerror="this.remove()"><b>FEMUSCABU</b></span>
+      <span class="lg"><img src="LOGO-adisco.png" alt="ADISCO" onerror="this.remove()"><b>ADISCO</b></span>
+      <span class="lg"><img src="LOGO-mde.png" alt="MDE" onerror="this.remove()"><b>MDE</b></span>
+      <span class="lg"><img src="LOGO-uph.png" alt="UPH" onerror="this.remove()"><b>UPH</b></span>
+
+    </div>
+  </div>
+</section>
+
+<!-- A PROPOS -->
+<section class="section" id="apropos">
+  <div class="container about-grid">
+    <div class="about-img-wrap reveal">
+      <!-- REMPLACER : photo de l'équipe / du travail de l'agence -->
+      <div class="ph about-img"><img loading="lazy" src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1000&q=70" alt="Équipe Nyaburunga" onerror="this.remove()"></div>
+    </div>
+    <div class="about-text reveal">
+      <span class="kicker" data-i="ab_k">À propos</span>
+      <h2 data-i="ab_h">Une agence qui parle le langage du <span class="hl">développement</span>.</h2>
+      <p data-i="ab_p">Nyaburunga est une agence de communication basée à Bujumbura. Nous aidons les organisations de développement à raconter leurs actions avec rigueur, à valoriser leurs résultats et à renforcer la confiance de leurs partenaires.</p>
+      <ul class="pillars">
+        <li data-i="ab_1">Des contenus fidèles au terrain et respectueux des communautés</li>
+        <li data-i="ab_2">Une bonne connaissance des exigences de visibilité et de rapportage des partenaires</li>
+        <li data-i="ab_3">Du français, du kirundi et du swahili ; l’anglais selon vos besoins</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section soft" id="services">
+  <div class="container">
+    <header class="section-head reveal">
+      <span class="kicker" data-i="sv_k">Nos services</span>
+      <h2 data-i="sv_h">Tout ce dont votre organisation a besoin pour <span class="hl">communiquer</span> et rendre compte.</h2>
+      <p data-i="sv_p">De la stratégie à la production, une équipe qui comprend les attentes de vos partenaires et la réalité du terrain.</p>
+    </header>
+    <div class="grid services">
+      <article class="card reveal"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M21 12h-3M12 21v-3M3 12h3"/></svg></div><h3 data-i="s1t">Stratégie de communication</h3><p data-i="s1p">Diagnostic, plan de communication, messages clés, stratégie de visibilité et de plaidoyer alignés sur vos objectifs.</p></article>
+      <article class="card reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2s0-2 1.5-2h2a3 3 0 0 0 3-3c0-5-4-11-8-11z"/><circle cx="8" cy="11" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16" cy="10" r="1"/></svg></div><h3 data-i="s2t">Design &amp; graphisme</h3><p data-i="s2p">Identité visuelle, logos, plaquettes, bannières, rapports mis en page, infographies et supports de visibilité.</p></article>
+      <article class="card reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7M9 9h3"/></svg></div><h3 data-i="s3t">Rédaction de rapports</h3><p data-i="s3p">Rapports d’activités, rapports annuels, rapports narratifs pour partenaires, notes de synthèse et notes conceptuelles.</p></article>
+      <article class="card reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h12a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3z"/><path d="M8 9h7M8 13h7"/></svg></div><h3 data-i="s4t">Documentation de projets</h3><p data-i="s4p">Capitalisation d’expériences, histoires de changement, fiches de bonnes pratiques et leçons apprises.</p></article>
+      <article class="card reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3 data-i="s5t">Rapportage de projets</h3><p data-i="s5p">Transformer vos données et résultats en récits d’impact : tableaux de bord, chiffres clés et rapportage visuel.</p></article>
+      <article class="card reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div><h3 data-i="s6t">Couverture photo</h3><p data-i="s6p">Événements, ateliers, activités de terrain, portraits et banques d’images, dans le respect du consentement et de la dignité.</p></article>
+      <article class="card reveal"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M17 10l4-2v8l-4-2"/></svg></div><h3 data-i="s7t">Vidéo &amp; documentaire</h3><p data-i="s7p">Reportages, documentaires de projets, témoignages, capsules pour réseaux sociaux, sous-titrage et doublage.</p></article>
+      <article class="card reveal"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M3 9h18"/></svg></div><h3 data-i="s8t">Sites web &amp; digital</h3><p data-i="s8p">Sites institutionnels rapides et sécurisés, gestion de pages, newsletters et animation de communautés en ligne.</p></article>
+      <article class="card reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 4l9 4-9 4-9-4z"/><path d="M7 10.5V15c0 1.5 2.2 3 5 3s5-1.5 5-3v-4.5"/></svg></div><h3 data-i="s9t">Formation</h3><p data-i="s9p">Renforcement de capacités de vos équipes : rédaction d’articles, photographie, communication digitale et capitalisation.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- SECTEUR -->
+<section class="section dark" id="secteur">
+  <div class="container">
+    <header class="section-head reveal">
+      <span class="kicker" data-i="ds_k">Pensé pour le développement</span>
+      <h2 data-i="ds_h">Vos besoins, <span class="hl">nos réponses</span>.</h2>
+      <p data-i="ds_p">Choisissez le défi qui vous concerne : nous vous montrons comment nous accompagnons votre organisation.</p>
+    </header>
+    <div class="tabs reveal" role="tablist">
+      <button role="tab" class="tab active" aria-selected="true" data-tab="t1" data-i="tb1">Visibilité auprès des partenaires</button>
+      <button role="tab" class="tab" aria-selected="false" data-tab="t2" data-i="tb2">Redevabilité &amp; rapportage</button>
+      <button role="tab" class="tab" aria-selected="false" data-tab="t3" data-i="tb3">Capitalisation</button>
+      <button role="tab" class="tab" aria-selected="false" data-tab="t4" data-i="tb4">Mobilisation de ressources</button>
+    </div>
+    <div class="tab-panels reveal">
+      <div class="panel active" id="t1" role="tabpanel">
+        <div><h3 data-i="p1h">Rendre vos partenariats visibles, dans le respect des règles.</h3><p data-i="p1p">Nous concevons vos supports en tenant compte des exigences de visibilité de vos partenaires techniques et financiers, tout en gardant une identité forte pour votre organisation.</p></div>
+        <ul class="checks"><li data-i="p1a">Respect des chartes graphiques des partenaires (logos, mentions, formats)</li><li data-i="p1b">Kits de visibilité : bannières, roll-ups, panneaux de projet, tenues</li><li data-i="p1c">Communiqués, articles et publications pour vos réseaux</li><li data-i="p1d">Plan de communication et calendrier éditorial par projet</li></ul>
+      </div>
+      <div class="panel" id="t2" role="tabpanel">
+        <div><h3 data-i="p2h">Des rapports clairs, cohérents et livrés à temps.</h3><p data-i="p2p">Nous structurons et rédigeons vos rapports narratifs pour qu’ils racontent vos résultats avec rigueur, en lien avec votre cadre logique et vos indicateurs.</p></div>
+        <ul class="checks"><li data-i="p2a">Rapports d’activités trimestriels, semestriels et annuels</li><li data-i="p2b">Mise en page professionnelle avec graphiques et photos</li><li data-i="p2c">Relecture, harmonisation et contrôle qualité</li><li data-i="p2d">Synthèses visuelles et chiffres clés pour vos comités</li></ul>
+      </div>
+      <div class="panel" id="t3" role="tabpanel">
+        <div><h3 data-i="p3h">Faire de vos expériences un savoir partagé.</h3><p data-i="p3p">Nous documentons ce qui marche, ce qui change et ce qu’il faut retenir, pour valoriser vos acquis auprès de vos pairs et de vos partenaires.</p></div>
+        <ul class="checks"><li data-i="p3a">Histoires de changement et portraits de bénéficiaires</li><li data-i="p3b">Capitalisation des bonnes pratiques et leçons apprises</li><li data-i="p3c">Documentaires et capsules vidéo de projets</li><li data-i="p3d">Ateliers de formation pour vos équipes de terrain</li></ul>
+      </div>
+      <div class="panel" id="t4" role="tabpanel">
+        <div><h3 data-i="p4h">Des supports qui inspirent confiance.</h3><p data-i="p4p">Une organisation bien présentée inspire confiance. Nous préparons les supports qui accompagnent vos démarches de recherche de partenariats et de financements.</p></div>
+        <ul class="checks"><li data-i="p4a">Présentations institutionnelles et brochures de l’organisation</li><li data-i="p4b">Dossiers de présentation et fiches de projets</li><li data-i="p4c">Site web et présence digitale crédibles</li><li data-i="p4d">Rapport annuel valorisant vos résultats</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REALISATIONS -->
+<!-- SECTION MASQUÉE (pas encore d'autorisation des clients). Pour la réafficher : supprimez le mot "hidden" ci-dessous et sur le lien du menu "Réalisations". -->
+<section class="section" id="realisations" hidden>
+  <div class="container">
+    <header class="section-head reveal">
+      <span class="kicker" data-i="rw_k">Réalisations</span>
+      <h2 data-i="rw_h">Quelques projets que nous avons <span class="hl">menés</span>.</h2>
+      <p data-i="rw_p">Sites, rapports, formations, photo et vidéo : un aperçu de notre travail avec nos partenaires.</p>
+    </header>
+    <div class="filters reveal">
+      <button class="chip on" data-f="all" data-i="f_all">Tout</button>
+      <button class="chip" data-f="web" data-i="f_web">Web &amp; digital</button>
+      <button class="chip" data-f="rapport" data-i="f_rep">Rapports</button>
+      <button class="chip" data-f="formation" data-i="f_for">Formation</button>
+      <button class="chip" data-f="media" data-i="f_med">Photo &amp; vidéo</button>
+    </div>
+    <div class="grid works">
+      <!-- REMPLACER chaque image + titre + description par vos vraies réalisations -->
+      <article class="work reveal" data-cat="web">
+        <div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=70" alt="" onerror="this.remove()"></div>
+        <div class="body"><div class="meta"><span data-i="w_web">Web</span><em>UHACOM</em></div><h3 data-i="w1t">Refonte du site web institutionnel</h3><p data-i="w1p">Nouveau site clair et moderne présentant les programmes, les actualités et les résultats de l’organisation.</p></div>
+      </article>
+      <article class="work reveal" data-cat="rapport">
+        <div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=70" alt="" onerror="this.remove()"></div>
+        <div class="body"><div class="meta"><span data-i="w_rep">Rapport</span><em>UHACOM</em></div><h3 data-i="w2t">Rapports de réalisations des programmes</h3><p data-i="w2p">Rédaction et mise en forme professionnelle de rapports de réalisations pour les programmes PADIP et APTES.</p></div>
+      </article>
+      <article class="work reveal" data-cat="formation">
+        <div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=900&q=70" alt="" onerror="this.remove()"></div>
+        <div class="body"><div class="meta"><span data-i="w_for">Formation</span><em>ADISCO · UPH</em></div><h3 data-i="w3t">Formation à la rédaction et à la photographie</h3><p data-i="w3p">Renforcement des capacités des cadres pour mieux capitaliser les expériences par l’écrit et l’image.</p></div>
+      </article>
+      <article class="work reveal" data-cat="web">
+        <div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=900&q=70" alt="" onerror="this.remove()"></div>
+        <div class="body"><div class="meta"><span data-i="w_web">Web</span><em>MDE</em></div><h3 data-i="w4t">Communication institutionnelle et site web</h3><p data-i="w4p">Accompagnement en communication institutionnelle et digitale, avec refonte du site de La Maison de l’Entrepreneur.</p></div>
+      </article>
+      <article class="work reveal" data-cat="web">
+        <div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=70" alt="" onerror="this.remove()"></div>
+        <div class="body"><div class="meta"><span data-i="w_web">Web</span><em>UPH</em></div><h3 data-i="w5t">Site web de l’Université Populaire Haguruka</h3><p data-i="w5p">Conception et refonte des pages, notamment les pages académiques, pour une meilleure lisibilité.</p></div>
+      </article>
+      <article class="work reveal" data-cat="media">
+        <div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=70" alt="" onerror="this.remove()"></div>
+        <div class="body"><div class="meta"><span data-i="w_med">Vidéo</span><em data-i="w_soon">À compléter</em></div><h3 data-i="w6t">Documentaire de projet</h3><p data-i="w6p">Emplacement pour votre prochaine vidéo ou reportage photo : remplacez l’image et le texte.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- METHODE -->
+<section class="section soft" id="methode">
+  <div class="container">
+    <header class="section-head reveal"><span class="kicker" data-i="me_k">Notre méthode</span><h2 data-i="me_h">Simple, transparente, <span class="hl">orientée résultats</span>.</h2></header>
+    <ol class="steps">
+      <li class="reveal"><span class="num">01</span><h3 data-i="m1t">Écoute &amp; cadrage</h3><p data-i="m1p">Nous partons de vos objectifs, de vos partenaires et de vos contraintes de calendrier.</p></li>
+      <li class="reveal"><span class="num">02</span><h3 data-i="m2t">Proposition</h3><p data-i="m2p">Offre technique et financière claire, avec livrables, délais et budget détaillés.</p></li>
+      <li class="reveal"><span class="num">03</span><h3 data-i="m3t">Production</h3><p data-i="m3p">Rédaction, design, terrain, montage : validations régulières à chaque étape clé.</p></li>
+      <li class="reveal"><span class="num">04</span><h3 data-i="m4t">Livraison &amp; suivi</h3><p data-i="m4p">Fichiers sources, formats adaptés à tous vos usages et appui après livraison.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- TEMOIGNAGES -->
+<section class="section" id="temoignages">
+  <div class="container">
+    <header class="section-head reveal">
+      <span class="kicker" data-i="te_k">Témoignages</span>
+      <h2 data-i="te_h">Ce que disent <span class="hl">nos clients</span>.</h2>
+    </header>
+    <div class="grid testis">
+      <!-- TEMOIGNAGE : remplacez le texte, le nom, la fonction et la photo (REMPLACER) par les vrais témoignages de vos clients -->
+      <article class="testi reveal">
+        <blockquote data-i="t1q">Remplacez ce texte par le témoignage réel de votre client : en une ou deux phrases, ce que le travail de l’agence a changé pour son organisation.</blockquote>
+        <div class="who"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=70" alt="" onerror="this.remove()"></div><div><b data-i="t_name">Nom et prénom</b><span>Fonction · UHACOM</span></div></div>
+      </article>
+      <article class="testi reveal">
+        <blockquote data-i="t1q">Remplacez ce texte par le témoignage réel de votre client : en une ou deux phrases, ce que le travail de l’agence a changé pour son organisation.</blockquote>
+        <div class="who"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=70" alt="" onerror="this.remove()"></div><div><b data-i="t_name">Nom et prénom</b><span>Fonction · ADISCO</span></div></div>
+      </article>
+      <article class="testi reveal">
+        <blockquote data-i="t1q">Remplacez ce texte par le témoignage réel de votre client : en une ou deux phrases, ce que le travail de l’agence a changé pour son organisation.</blockquote>
+        <div class="who"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=200&q=70" alt="" onerror="this.remove()"></div><div><b data-i="t_name">Nom et prénom</b><span>Fonction · MDE</span></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- REFERENCES -->
+<section class="section soft" id="clients">
+  <div class="container">
+    <header class="section-head reveal">
+      <span class="kicker" data-i="cl_k">Références</span>
+      <h2 data-i="cl_h">Des organisations qui nous <span class="hl">font confiance</span>.</h2>
+      <p data-i="cl_p">Un partenariat durable, fondé sur la qualité et le respect des délais.</p>
+    </header>
+    <div class="logo-wall">
+      <div class="logo-tile reveal"><!-- LOGO UHACOM : remplacez src --><img src="LOGO-uhacom.png" alt="UHACOM" onerror="this.remove()"><b>UHACOM</b></div>
+      <div class="logo-tile reveal"><!-- LOGO FEMUSCABU : remplacez src --><img src="LOGO-femuscabu.png" alt="FEMUSCABU" onerror="this.remove()"><b>FEMUSCABU</b></div>
+      <div class="logo-tile reveal"><!-- LOGO ADISCO : remplacez src --><img src="LOGO-adisco.png" alt="ADISCO" onerror="this.remove()"><b>ADISCO</b></div>
+      <div class="logo-tile reveal"><!-- LOGO MDE : remplacez src --><img src="LOGO-mde.png" alt="MDE" onerror="this.remove()"><b>MDE</b></div>
+      <div class="logo-tile reveal"><!-- LOGO UPH : remplacez src --><img src="LOGO-uph.png" alt="UPH" onerror="this.remove()"><b>UPH</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- NYABURUNGA POST -->
+<section class="post-band">
+  <div class="container post-grid">
+    <div class="reveal">
+      <span class="kicker light" data-i="po_k">Notre média</span>
+      <h2>Nyaburunga <span class="post-tag">POST</span></h2>
+      <p data-i="po_p">Au-delà de l’agence, Nyaburunga Post est notre plateforme d’information : un regard sur l’actualité, le développement et les initiatives locales. Une vitrine supplémentaire pour valoriser vos actions.</p>
+    </div>
+    <div class="post-visual reveal" aria-hidden="true">
+      <!-- REMPLACER : image du média Nyaburunga Post -->
+      <div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=900&q=70" alt="" onerror="this.remove()"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="container narrow">
+    <header class="section-head reveal"><span class="kicker" data-i="fq_k">Questions fréquentes</span><h2 data-i="fq_h">Ce que les organisations nous demandent le plus.</h2></header>
+    <div class="faq reveal">
+      <details open><summary data-i="q1">Pouvez-vous respecter les exigences de visibilité de nos partenaires ?</summary><p data-i="a1">Oui. Nous partons de vos conventions et des manuels de visibilité fournis par vos partenaires pour concevoir des supports conformes (logos, mentions, formats).</p></details>
+      <details><summary data-i="q2">Dans quelles langues travaillez-vous ?</summary><p data-i="a2">Nous produisons en français, kirundi et swahili. L’anglais est possible selon le besoin du projet.</p></details>
+      <details><summary data-i="q3">Intervenez-vous en dehors de Bujumbura ?</summary><p data-i="a3">Oui. Photo, vidéo et documentation de projets se font directement sur le terrain, dans les provinces du Burundi et dans la région des Grands Lacs.</p></details>
+      <details><summary data-i="q4">Comment obtenir un devis ?</summary><p data-i="a4">Écrivez-nous via le formulaire ci-dessous ou par WhatsApp avec vos termes de référence ou une courte description de votre besoin. Nous revenons vers vous rapidement avec une proposition.</p></details>
+      <details><summary data-i="q5">Pouvez-vous répondre à un appel d’offres ou à des termes de référence ?</summary><p data-i="a5">Oui. Nous préparons des offres techniques et financières adaptées aux exigences des appels à propositions.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact" id="contact">
+  <div class="container contact-grid">
+    <div class="reveal">
+      <span class="kicker light" data-i="ct_k">Contact</span>
+      <h2 data-i="ct_h">Parlons de votre <span class="hl">prochain projet</span>.</h2>
+      <p class="lead" data-i="ct_p">Décrivez-nous votre besoin : nous vous répondons avec une proposition claire.</p>
+      <ul class="contact-list">
+        <li><b data-i="ct_tel">Téléphone / WhatsApp</b><a href="https://wa.me/25771642323" target="_blank" rel="noopener">+257 71 64 23 23</a></li>
+        <li><b data-i="ct_mail">Courriel</b><a href="mailto:nyaburungapost@gmail.com">nyaburungapost@gmail.com</a></li>
+        <li><b data-i="ct_adr">Adresse</b><span data-i="ct_city">Bujumbura, Burundi</span></li>
+        <li><b>Web</b><a href="https://agence.nyaburunga.com">agence.nyaburunga.com</a></li>
+      </ul>
+    </div>
+    <form class="form reveal" id="contactForm" novalidate>
+      <label><span data-i="fm_name">Nom / Organisation</span><input type="text" name="nom" required data-iph="fm_name_ph" placeholder="Ex. Organisation Tuzamurane"></label>
+      <label><span data-i="fm_mail">Courriel</span><input type="email" name="email" required placeholder="vous@organisation.org"></label>
+      <label><span data-i="fm_srv">Service souhaité</span>
+        <select name="service">
+          <option value="s1" data-i="s1t">Stratégie de communication</option>
+          <option value="s2" data-i="s2t">Design &amp; graphisme</option>
+          <option value="s3" data-i="s3t">Rédaction de rapports</option>
+          <option value="s4" data-i="s4t">Documentation de projets</option>
+          <option value="s5" data-i="s5t">Rapportage de projets</option>
+          <option value="s6" data-i="s6t">Couverture photo</option>
+          <option value="s7" data-i="s7t">Vidéo &amp; documentaire</option>
+          <option value="s8" data-i="s8t">Sites web &amp; digital</option>
+          <option value="s9" data-i="s9t">Formation</option>
+          <option value="oth" data-i="fm_other">Autre</option>
+        </select>
+      </label>
+      <label><span data-i="fm_msg">Votre besoin</span><textarea name="message" rows="4" required data-iph="fm_msg_ph" placeholder="Décrivez brièvement votre projet, votre partenaire et vos délais"></textarea></label>
+      <button type="submit" class="btn btn-red" data-i="fm_send">Envoyer ma demande</button>
+      <p class="form-note" id="formNote" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container foot">
+    <svg viewBox="0 0 160 130" width="52" height="42" aria-hidden="true"><use href="#mark" width="160" height="130" style="color:#fff"/></svg>
+    <p>© <span id="year"></span> Agence Nyaburunga — <span data-i="ft">Communication pour le développement · Bujumbura, Burundi</span></p>
+    <a href="#accueil" class="to-top" data-i="top">Haut de page ↑</a>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/25771642323" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.9 14c-.2.6-1.2 1.1-1.7 1.2-.4.1-1 .1-3-.7-2.5-1-4.1-3.6-4.3-3.8-.1-.2-1-1.3-1-2.5s.6-1.8.9-2c.2-.2.5-.3.6-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6c-.2.2-.3.3-.1.6.2.3.8 1.2 1.6 1.9 1.100 1 2 1.300 2.300 1.400.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.800.9c.3.1.5.2.5.3.1.2.1.7-.1 1.300z"/></svg>
+</a>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+
+  /* ================= TRADUCTIONS / TRANSLATIONS (EN) =================
+     Le français est écrit directement dans la page. Ici : la version anglaise.
+     French is written in the page itself. English versions are below. */
+  var EN = {
+    n_about:'About', n_services:'Services', n_works:'Our work', n_clients:'References', n_faq:'FAQ', n_quote:'Get a quote',
+    eyebrow:'Communication agency · Bujumbura, Burundi',
+    h1:'Give <span class="hl">your projects</span> the visibility they deserve.',
+    lead:'We support development organizations with strategy, design, reports, project documentation, photo and video. Clear, credible content, ready to share with your partners.',
+    cta1:'Get a quote', cta2:'Discover our services',
+    st1:'years of experience in communication', st2:'partner organizations', st3:'areas of expertise under one roof',
+    fc1:'Annual report', fc2:'Documented impact', fc3:'Photo coverage', fc4:'Documentary', fc5:'Stories from the field',
+    trust:'Trusted by',
+    ab_k:'About us', ab_h:'An agency that speaks the language of <span class="hl">development</span>.',
+    ab_p:'Nyaburunga is a communication agency based in Bujumbura. We help development organizations tell the story of their work with rigor, showcase their results and strengthen the trust of their partners.',
+    ab_1:'Content that is faithful to the field and respectful of communities',
+    ab_2:'Solid knowledge of partners’ visibility and reporting requirements',
+    ab_3:'French, Kirundi and Swahili; English as needed',
+    sv_k:'Our services', sv_h:'Everything your organization needs to <span class="hl">communicate</span> and report.',
+    sv_p:'From strategy to production, a team that understands your partners’ expectations and the reality on the ground.',
+    s1t:'Communication strategy', s1p:'Assessment, communication plan, key messages, visibility and advocacy strategy aligned with your goals.',
+    s2t:'Design &amp; graphics', s2p:'Visual identity, logos, brochures, banners, laid-out reports, infographics and visibility materials.',
+    s3t:'Report writing', s3p:'Activity reports, annual reports, narrative reports for partners, briefs and concept notes.',
+    s4t:'Project documentation', s4p:'Experience capitalization, stories of change, good-practice sheets and lessons learned.',
+    s5t:'Project reporting', s5p:'Turning your data and results into impact stories: dashboards, key figures and visual reporting.',
+    s6t:'Photo coverage', s6p:'Events, workshops, field activities, portraits and image banks, with respect for consent and dignity.',
+    s7t:'Video &amp; documentary', s7p:'Reports, project documentaries, testimonials, social media clips, subtitling and dubbing.',
+    s8t:'Websites &amp; digital', s8p:'Fast, secure institutional websites, page management, newsletters and online community engagement.',
+    s9t:'Training', s9p:'Capacity building for your teams: article writing, photography, digital communication and capitalization.',
+    ds_k:'Built for development', ds_h:'Your needs, <span class="hl">our answers</span>.',
+    ds_p:'Pick the challenge that matters to you and see how we support your organization.',
+    tb1:'Visibility with partners', tb2:'Accountability &amp; reporting', tb3:'Capitalization', tb4:'Resource mobilization',
+    p1h:'Make your partnerships visible, within the rules.',
+    p1p:'We design your materials in line with the visibility requirements of your technical and financial partners, while keeping a strong identity for your organization.',
+    p1a:'Compliance with partners’ branding guidelines (logos, mentions, formats)', p1b:'Visibility kits: banners, roll-ups, project signs, apparel',
+    p1c:'Press releases, articles and posts for your channels', p1d:'Communication plan and editorial calendar for each project',
+    p2h:'Clear, consistent reports, delivered on time.',
+    p2p:'We structure and write your narrative reports so they tell your results rigorously, in line with your logical framework and indicators.',
+    p2a:'Quarterly, half-yearly and annual activity reports', p2b:'Professional layout with charts and photos',
+    p2c:'Proofreading, harmonization and quality control', p2d:'Visual summaries and key figures for your boards',
+    p3h:'Turn your experience into shared knowledge.',
+    p3p:'We document what works, what changes and what is worth remembering, to showcase your achievements to peers and partners.',
+    p3a:'Stories of change and beneficiary portraits', p3b:'Capitalization of good practices and lessons learned',
+    p3c:'Project documentaries and video clips', p3d:'Training workshops for your field teams',
+    p4h:'Materials that inspire confidence.',
+    p4p:'A well-presented organization inspires trust. We prepare the materials that support your search for partnerships and funding.',
+    p4a:'Institutional presentations and brochures', p4b:'Presentation files and project sheets',
+    p4c:'Credible website and digital presence', p4d:'Annual report showcasing your results',
+    rw_k:'Our work', rw_h:'A few projects we have <span class="hl">delivered</span>.',
+    rw_p:'Websites, reports, training, photo and video: a glimpse of our work with our partners.',
+    f_all:'All', f_web:'Web &amp; digital', f_rep:'Reports', f_for:'Training', f_med:'Photo &amp; video',
+    w_web:'Web', w_rep:'Report', w_for:'Training', w_med:'Video', w_soon:'To be added',
+    w1t:'Institutional website redesign', w1p:'A clear, modern new website presenting the organization’s programs, news and results.',
+    w2t:'Program achievement reports', w2p:'Writing and professional layout of achievement reports for the PADIP and APTES programs.',
+    w3t:'Writing and photography training', w3p:'Strengthening managers’ skills to capitalize on experiences through text and images.',
+    w4t:'Institutional communication and website', w4p:'Support in institutional and digital communication, including the redesign of the La Maison de l’Entrepreneur website.',
+    w5t:'Université Populaire Haguruka website', w5p:'Design and redesign of pages, especially academic pages, for better readability.',
+    w6t:'Project documentary', w6p:'Space for your next video or photo story: replace the image and the text.',
+    me_k:'Our method', me_h:'Simple, transparent, <span class="hl">results-driven</span>.',
+    m1t:'Listening &amp; scoping', m1p:'We start from your goals, your partners and your timeline constraints.',
+    m2t:'Proposal', m2p:'A clear technical and financial offer with deliverables, deadlines and detailed budget.',
+    m3t:'Production', m3p:'Writing, design, fieldwork, editing: regular validation at every key stage.',
+    m4t:'Delivery &amp; follow-up', m4p:'Source files, formats suited to every use, and support after delivery.',
+    te_k:'Testimonials', te_h:'What <span class="hl">our clients</span> say.',
+    t1q:'Replace this text with your client’s real testimonial: in one or two sentences, what the agency’s work changed for their organization.',
+    t_name:'Full name',
+    cl_k:'References', cl_h:'Organizations that <span class="hl">trust us</span>.',
+    cl_p:'A lasting partnership built on quality and meeting deadlines.',
+    c_part:'Partner organization',
+    c1:'Program achievement reports and redesign of the institutional website.', c1t:'Reports · Web',
+    c2:'Communication support and content production.', c2t:'Communication',
+    c3:'Training of managers in article writing and photography for capitalization.', c3t:'Training',
+    c4:'Institutional and digital communication, website redesign.', c4t:'Digital · Web',
+    c5:'Design and redesign of the university website, academic pages.', c5t:'Web · Design',
+    c6h:'Your organization here?', c6p:'Let’s talk about your next communication project.', c6b:'Write to us →',
+    po_k:'Our media', po_p:'Beyond the agency, Nyaburunga Post is our news platform: a look at current affairs, development and local initiatives. One more showcase for your actions.',
+    fq_k:'Frequently asked questions', fq_h:'What organizations ask us most.',
+    q1:'Can you comply with our partners’ visibility requirements?', a1:'Yes. We start from your agreements and the visibility manuals provided by your partners to design compliant materials (logos, mentions, formats).',
+    q2:'Which languages do you work in?', a2:'We produce content in French, Kirundi and Swahili. English is available depending on the project.',
+    q3:'Do you work outside Bujumbura?', a3:'Yes. Photo, video and project documentation are done directly in the field, across Burundi’s provinces and the Great Lakes region.',
+    q4:'How do I get a quote?', a4:'Write to us through the form below or on WhatsApp with your terms of reference or a short description of your need. We will get back to you quickly with a proposal.',
+    q5:'Can you respond to a call for proposals or terms of reference?', a5:'Yes. We prepare technical and financial proposals tailored to the requirements of calls for proposals.',
+    ct_k:'Contact', ct_h:'Let’s talk about your <span class="hl">next project</span>.', ct_p:'Tell us what you need and we will reply with a clear proposal.',
+    ct_tel:'Phone / WhatsApp', ct_mail:'Email', ct_adr:'Address', ct_city:'Bujumbura, Burundi',
+    fm_name:'Name / Organization', fm_mail:'Email', fm_srv:'Service needed', fm_msg:'Your need', fm_other:'Other', fm_send:'Send my request',
+    fm_name_ph:'e.g. Tuzamurane Organization', fm_msg_ph:'Briefly describe your project, your partner and your deadlines',
+    ft:'Communication for development · Bujumbura, Burundi', top:'Back to top ↑'
+  };
+  var MSG = {
+    fr: { req:'Merci de compléter les champs requis.', ok:'Votre messagerie s’ouvre avec votre demande. Merci !', sub:'Demande de devis — ', nm:'Nom / Organisation', ml:'Courriel', sv:'Service' },
+    en: { req:'Please fill in the required fields.', ok:'Your email app is opening with your request. Thank you!', sub:'Quote request — ', nm:'Name / Organization', ml:'Email', sv:'Service' }
+  };
+  var lang = 'fr';
+  var nodes = $$('[data-i]'), phs = $$('[data-iph]');
+  nodes.forEach(function (n) { n._fr = n.innerHTML; });
+  phs.forEach(function (n) { n._fr = n.getAttribute('placeholder'); });
+  var titles = { fr: document.title, en: 'Agence Nyaburunga — Communication for development | Bujumbura' };
+
+  function setLang(l) {
+    lang = l;
+    document.documentElement.lang = l;
+    nodes.forEach(function (n) { var k = n.getAttribute('data-i'); n.innerHTML = (l === 'en' && EN[k] != null) ? EN[k] : n._fr; });
+    phs.forEach(function (n) { var k = n.getAttribute('data-iph'); n.setAttribute('placeholder', (l === 'en' && EN[k]) ? EN[k] : n._fr); });
+    $$('.lang button').forEach(function (b) { b.classList.toggle('on', b.dataset.lang === l); });
+    document.title = titles[l];
+    try { localStorage.setItem('nyb_lang', l); } catch (e) {}
+  }
+  $$('.lang button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.lang); }); });
+  var saved = null; try { saved = localStorage.getItem('nyb_lang'); } catch (e) {}
+  if (saved === 'en') setLang('en');
+  else if (!saved && /^en/i.test(navigator.language || '')) setLang('en');
+
+  /* Header + progression */
+  var header = $('#header'), progress = $('#progress');
+  function onScroll() {
+    var y = window.scrollY || document.documentElement.scrollTop;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    header.classList.toggle('scrolled', y > 20);
+    progress.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* Menu mobile */
+  var burger = $('#burger'), menu = $('#menu');
+  function closeMenu() { burger.classList.remove('open'); menu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }
+  burger.addEventListener('click', function () {
+    var open = menu.classList.toggle('open');
+    burger.classList.toggle('open', open); burger.setAttribute('aria-expanded', String(open));
+  });
+  $$('#menu a').forEach(function (a) { a.addEventListener('click', closeMenu); });
+
+  /* Apparition au scroll */
+  $$('.grid, .steps, .hero-text, .hero-stats').forEach(function (g) {
+    $$('.reveal', g).forEach(function (el, i) { el.style.setProperty('--d', (i * 0.08) + 's'); });
+  });
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }) : null;
+  $$('.reveal').forEach(function (el) { io ? io.observe(el) : el.classList.add('in'); });
+
+  /* Compteurs */
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function count(el) {
+    var target = +el.dataset.count, suf = el.dataset.suffix || '', t0 = null;
+    if (reduce) { el.textContent = target + suf; return; }
+    function step(t) { if (!t0) t0 = t; var p = Math.min((t - t0) / 1400, 1); el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suf; if (p < 1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  var cio = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { count(e.target); cio.unobserve(e.target); } });
+  }, { threshold: 0.6 }) : null;
+  $$('[data-count]').forEach(function (el) { cio ? cio.observe(el) : count(el); });
+
+  /* Onglets */
+  var tabs = $$('.tab');
+  function activate(tab) {
+    tabs.forEach(function (t) { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+    $$('.panel').forEach(function (p) { p.classList.remove('active'); });
+    tab.classList.add('active'); tab.setAttribute('aria-selected', 'true'); $('#' + tab.dataset.tab).classList.add('active');
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { activate(tab); });
+    tab.addEventListener('keydown', function (e) {
+      var n = e.key === 'ArrowRight' ? tabs[(i + 1) % tabs.length] : e.key === 'ArrowLeft' ? tabs[(i - 1 + tabs.length) % tabs.length] : null;
+      if (n) { n.focus(); activate(n); }
+    });
+  });
+
+  /* Filtres réalisations */
+  var chips = $$('.chip'), works = $$('.work');
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      chips.forEach(function (x) { x.classList.remove('on'); }); c.classList.add('on');
+      works.forEach(function (w) {
+        var show = c.dataset.f === 'all' || w.dataset.cat === c.dataset.f;
+        w.classList.toggle('hide', !show); w.classList.add('in');
+        if (show) { w.classList.remove('show'); void w.offsetWidth; w.classList.add('show'); }
+      });
+    });
+  });
+
+  /* Formulaire -> client mail */
+  var form = $('#contactForm'), note = $('#formNote');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = form.elements, ok = true, m = MSG[lang];
+    ['nom', 'email', 'message'].forEach(function (n) {
+      var v = f[n].value.trim(), bad = !v || (n === 'email' && !/^\S+@\S+\.\S+$/.test(v));
+      f[n].classList.toggle('err', bad); if (bad) ok = false;
+    });
+    note.style.color = '';
+    if (!ok) { note.textContent = m.req; return; }
+    var svc = f.service.options[f.service.selectedIndex].text;
+    var body = m.nm + ' : ' + f.nom.value + '\n' + m.ml + ' : ' + f.email.value + '\n' + m.sv + ' : ' + svc + '\n\n' + f.message.value;
+    window.location.href = 'mailto:nyaburungapost@gmail.com?subject=' + encodeURIComponent(m.sub + svc) + '&body=' + encodeURIComponent(body);
+    note.style.color = '#1a7f43'; note.textContent = m.ok;
+  });
+
+  var y = $('#year'); if (y) y.textContent = new Date().getFullYear();
+})();
+
+</script>
+</body>
+</html>
